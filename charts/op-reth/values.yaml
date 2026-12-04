@@ -473,15 +473,12 @@ snapshot:
   extraArgs: []
 
 # -- Historical-proofs ExEx ("Bounded History Sidecar"): persists state/withdrawal proofs to a
-# dedicated MDBX store and serves them via an `eth_getProof` override. A one-time, idempotent
-# `celo-reth proofs init` initContainer anchors the store at the node's current canonical head
-# (celo-reth refuses to launch with `--proofs-history` against an uninitialized store). The store
-# only fills FORWARD from the anchor (no backfill), so the anchor MUST NOT sit behind the live
-# network tip on a pruned node: archive nodes can backfill a gap, but full/minimal nodes cannot and
-# the proof window then freezes forever. Archive nodes therefore initialize immediately; pruned
-# nodes are NOT auto-initialized — they run without `--proofs-history` until `init.initAtCurrentHead`
-# is set (see below). The node only receives the `--proofs-history` flags once the store is
-# initialized, so the feature is safe to leave enabled across restarts.
+# dedicated MDBX store and serves them via an `eth_getProof` override. The `celo-reth proofs init`
+# init container anchors a new store at the node's current canonical head. On images that backfill
+# during init, `init.skipBackfill` skips the backward backfill and `init.useConfiguredWindow` limits
+# it to the window used by the node. Archive nodes can catch up from an anchor behind the live tip.
+# Full/minimal nodes initialize once an operator confirms sync and sets `init.initAtCurrentHead`.
+# The node receives the `--proofs-history` flags after the store is initialized.
 proofsHistory:
   # -- Enable the proofs-history init container and node flags.
   enabled: false
@@ -489,7 +486,7 @@ proofsHistory:
   storagePath: ""
   # -- On-disk store schema version. One of: "v1", "v2". v2 = history-aware reads at any block within the window.
   storageVersion: v2
-  # -- Retention window in BLOCKS. Proofs accumulate forward from the init point (no backfill); older proofs are pruned. 1209600 = reth's MAX_ETH_PROOF_WINDOW cap (~14 days at 1s blocks).
+  # -- Proof history retention in blocks (~14 days at 1s blocks). Also bounds init backfill when `init.useConfiguredWindow` is enabled.
   window: 1209600
   # -- Re-verification interval in blocks. 0 omits the flag (uses celo-reth's default).
   verificationInterval: 0
@@ -498,6 +495,10 @@ proofsHistory:
   init:
     # -- Allow a full/minimal (pruned) node to run `proofs init` at its current canonical head. A pruned node cannot backfill a gap between the proof anchor and the live tip, so its store must be anchored AT the live tip; because the init container cannot detect live-tip sync on its own, pruned nodes are NOT auto-initialized. Run the node until it is fully synced to the tip, then set this `true` and restart to anchor at the current head. Ignored by archive nodes (they initialize immediately and can backfill). To re-anchor an already-wedged store, delete the proofs store dir and `<datadir>/.proofs-initialized` first, then restart.
     initAtCurrentHead: false
+    # -- Skip backward backfill during `proofs init`. Enable only on images that support the init `--proofs-history.skip-backfill` flag.
+    skipBackfill: false
+    # -- Pass `proofsHistory.window` to `proofs init`. Enable only on images that support the init `--proofs-history.window` flag.
+    useConfiguredWindow: false
 
 s3config:
   image:
