@@ -6,9 +6,9 @@ storagePath="{{ .Values.proofsHistory.storagePath | default (printf "%s/proofs-h
 minSyncedBlock={{ .Values.proofsHistory.minSyncedBlock | int64 }}
 nodeMode="{{ include "op-reth.nodeMode" . }}"
 
-# "proofs init" anchors the proofs store at the node's CURRENT canonical head and only fills
-# FORWARD from there; it never backfills. If the anchor lands behind the live network tip, the
-# ExEx must catch up by re-executing the skipped blocks:
+# "proofs init" anchors a new proofs store at the node's current canonical head.
+# If that anchor is behind the live tip, the ExEx must catch up by re-executing
+# the skipped blocks:
 #   * archive nodes retain all history, so catch-up (and "proofs backfill") works -> anchoring at
 #     a local/snapshot head behind the tip is safe.
 #   * full/minimal (pruned) nodes prune historical state beyond the prune distance, so a gap
@@ -51,14 +51,18 @@ if [ "$headBlock" -lt "$minSyncedBlock" ]; then
 fi
 
 echo "proofs-history: initializing store at $storagePath (head block $headBlock)..."
-# Idempotent: "proofs init" anchors the store at the current chain tip and is a no-op once
-# initialized, so this is safe to re-run on every pod restart.
 celo-reth proofs init \
   --datadir={{ .Values.config.datadir }} \
 {{- if .Values.config.chain }}
   --chain={{ .Values.config.chain }} \
 {{- else }}
   --chain=$datadir/genesis.json \
+{{- end }}
+{{- if .Values.proofsHistory.init.useConfiguredWindow }}
+  --proofs-history.window={{ .Values.proofsHistory.window | int64 }} \
+{{- end }}
+{{- if .Values.proofsHistory.init.skipBackfill }}
+  --proofs-history.skip-backfill \
 {{- end }}
   --proofs-history.storage-path="$storagePath" \
   --proofs-history.storage-version={{ .Values.proofsHistory.storageVersion }}
