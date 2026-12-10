@@ -304,35 +304,3 @@ config:
       # lo: 200
     sequencer:
       key: ""                            # sequencer key
-
-## GCS Rollup sync config
-gcsConfig:
-  image:
-    repository: gcr.io/google.com/cloudsdktool/google-cloud-cli
-    tag: latest
-    pullPolicy: IfNotPresent
-  # local storage config
-  local:
-    # datadir containing the state you want to upload (can be templated)
-    datadir: "{{ .Values.config.datadir }}"
-    # this file marks node as already initialized from snapshot
-    # should be placed outside of the datadir you are uploading
-    initializedFile: "{{ .Values.config.datadir }}/.initialized"
-  # remote storage config
-  remote:
-    # Assuming your S3 bucket name is `my-snapshot-bucket` and base directory name is Helm release name
-    # snapshot will be uploaded to {{ .baseUrl }}/upload directory
-    baseUrl: my-snapshot-bucket/{{ .Release.Name }}
-    # Any S3-compatible object storage service should be supported, but has only been tested with GCS.
-    # I.e. Amazon S3, MinIO, DigitalOcean Spaces, CloudFlare R2.
-    # endpointUrl: https://storage.googleapis.com
-    endpointUrl: ""
-    # How to create access key
-    # AWS S3 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html
-    # GCS    https://cloud.google.com/storage/docs/authentication/managing-hmackeys#create
-
-initFromGCS:
-  # enable initContainer
-  enabled: false
-  # re-download rollup from GCS on every pod start
-  force: false
