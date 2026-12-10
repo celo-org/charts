@@ -31,13 +31,14 @@ Create chart name and version as used by the chart label.
 {{- end }}
 
 {{/*
-Common labels
+Common labels. app.kubernetes.io/version is the image tag without its digest, so it names the
+image that runs: deployments set the tag, not appVersion.
 */}}
 {{- define "odis-signer-rs.labels" -}}
 helm.sh/chart: {{ include "odis-signer-rs.chart" . }}
 {{ include "odis-signer-rs.selectorLabels" . }}
-{{- if .Chart.AppVersion }}
-app.kubernetes.io/version: {{ .Chart.AppVersion | trunc 63 | trimSuffix "-" | quote }}
+{{- with .Values.image.tag | default .Chart.AppVersion | splitList "@" | first }}
+app.kubernetes.io/version: {{ . | trunc 63 | trimSuffix "-" | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
