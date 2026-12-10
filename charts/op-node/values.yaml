@@ -1,7 +1,9 @@
 ---
 image:
-  repository: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node
-  tag: v1.7.4
+  # -- Set repository and tag together in a values file: setting only one combines it with the other's default.
+  repository: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-node
+  # -- A Celo op-node release, pinned by digest.
+  tag: celo-v2.2.4@sha256:31d07df62171219106ceed6a2268b32d055d6507a864f999089de20bb73e3b5f
   pullPolicy: Always
 
 imagePullSecrets: []
@@ -258,17 +260,14 @@ config:
     namePattern: ""                          # Used for multiReplica. Set to the op-geth sts name pattern. Example: "op-geth-validator-authrpc"
     port: ""                                 # Used for multiReplica. Authrpc port of op-geth L2 node with multiReplica
     engineRPCTimeout: ""                     # Authrpc timeout
-    engineKind: ""                           # Engine type, e.g. geth or reth. Empty defaults to geth
+    engineKind: ""                           # Engine type, geth or reth. Empty leaves op-node's own default: geth in celo-v2.2.x, reth from celo-v2.3.0 on
   rollup:
     config: "/celo"                         # path to rollup config json folder
-    loadProtocolVersions: true         # load superchain contract
-    halt: ""                           # possible values: major, minor, patch, none
   sequencer:
     enabled: false                     # enable op-node as sequencer
     stopped: false                     # initialize the sequencer in a stopped state
     l1Confs: 5                         # number of L1 blocks to keep distance from the L1 head as a sequencer for picking an L1 origin
     useFinalized: false                # Enable use of only finalized L1 blocks as L1 origin. Overwrites the value of `l1Confs`
-    maxSafeLag: 0                      # maximum number of L2 blocks for restricting the distance between L2 safe and unsafe. Disabled if 0
   verifier:
     l1Confs: 0                         # number of L1 blocks to keep distance from the L1 head before deriving L2 data from
   conductor:

@@ -85,3 +85,21 @@ exec:
 {{- omit $root "enabled" | toYaml }}
 {{- end }}
 {{- end }}
+
+{{/*
+Fail the render for values that current op-node releases reject as flags.
+Fails only where an earlier chart version would have rendered the flag.
+*/}}
+{{- define "op-node.removedValuesGuard" -}}
+{{- $rollup := .Values.config.rollup | default dict -}}
+{{- $sequencer := .Values.config.sequencer | default dict -}}
+{{- if and (hasKey $rollup "loadProtocolVersions") $rollup.loadProtocolVersions -}}
+{{- fail "config.rollup.loadProtocolVersions is no longer supported: current op-node releases reject --rollup.load-protocol-versions. Set it to false (a boolean). Remove the key only once no 0.4.x chart reads these values: 0.4.x defaults it to true." -}}
+{{- end -}}
+{{- if and (hasKey $rollup "halt") $rollup.halt -}}
+{{- fail "config.rollup.halt is no longer supported: current op-node releases reject --rollup.halt. Set it to \"\" (an empty string) or remove the key." -}}
+{{- end -}}
+{{- if and $sequencer.enabled (hasKey $sequencer "maxSafeLag") $sequencer.maxSafeLag -}}
+{{- fail "config.sequencer.maxSafeLag is no longer supported: current op-node releases reject --sequencer.max-safe-lag. Set it to 0 (a number) or remove the key." -}}
+{{- end -}}
+{{- end }}
