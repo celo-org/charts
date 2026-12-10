@@ -1,6 +1,6 @@
 # odis-signer-rs
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: rs-e02f44d8f20ff4b339788ab6549ce47182d7a413](https://img.shields.io/badge/AppVersion-rs--e02f44d8f20ff4b339788ab6549ce47182d7a413-informational?style=flat-square)
+![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: rs-e02f44d8f20ff4b339788ab6549ce47182d7a413](https://img.shields.io/badge/AppVersion-rs--e02f44d8f20ff4b339788ab6549ce47182d7a413-informational?style=flat-square)
 
 Helm chart for deploying the Rust port of the Celo ODIS signer (phone number privacy endpoints)
 

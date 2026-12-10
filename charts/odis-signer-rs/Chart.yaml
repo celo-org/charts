@@ -3,7 +3,7 @@ apiVersion: v2
 name: odis-signer-rs
 description: Helm chart for deploying the Rust port of the Celo ODIS signer (phone number privacy endpoints)
 type: application
-version: 0.1.0
+version: 0.1.1
 appVersion: "rs-e02f44d8f20ff4b339788ab6549ce47182d7a413"
 home: https://celo.org
 icon: https://pbs.twimg.com/profile_images/1613170131491848195/InjXBNx9_400x400.jpg
