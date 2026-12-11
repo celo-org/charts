@@ -167,6 +167,26 @@ spec:
         - containerPort: {{ .Values.config.metrics.port }}
           name: metrics
           protocol: TCP
+        {{- with .Values.readinessProbe }}
+        {{- if .enabled }}
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - >-
+              wget -q -T {{ .timeoutSeconds }} -O-
+              --header 'Content-Type: application/json'
+              --post-data '{"jsonrpc":"2.0","id":1,"method":"conductor_leaderWithID","params":[]}'
+              http://127.0.0.1:{{ $.Values.config.rpc.port }}
+              | grep -q '"id":"[^"]'
+          initialDelaySeconds: {{ .initialDelaySeconds }}
+          periodSeconds: {{ .periodSeconds }}
+          timeoutSeconds: {{ .timeoutSeconds }}
+          successThreshold: {{ .successThreshold }}
+          failureThreshold: {{ .failureThreshold }}
+        {{- end }}
+        {{- end }}
         volumeMounts:
         - mountPath: /raft
           name: data

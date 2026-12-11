@@ -1,6 +1,6 @@
 # op-conductor
 
-![Version: 0.1.6](https://img.shields.io/badge/Version-0.1.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.8.0](https://img.shields.io/badge/AppVersion-v1.8.0-informational?style=flat-square)
+![Version: 0.1.7](https://img.shields.io/badge/Version-0.1.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.8.0](https://img.shields.io/badge/AppVersion-v1.8.0-informational?style=flat-square)
 
 Helm chart deploying OP Conductor, a HA controller for op-node
 
@@ -74,6 +74,12 @@ Helm chart deploying OP Conductor, a HA controller for op-node
 | podManagementPolicy | string | `"Parallel"` |  |
 | podSecurityContext | object | `{}` |  |
 | priorityClassName | string | `""` |  |
+| readinessProbe.enabled | bool | `false` |  |
+| readinessProbe.failureThreshold | int | `3` |  |
+| readinessProbe.initialDelaySeconds | int | `3` |  |
+| readinessProbe.periodSeconds | int | `2` |  |
+| readinessProbe.successThreshold | int | `1` |  |
+| readinessProbe.timeoutSeconds | int | `2` |  |
 | replicaCount | int | `1` |  |
 | services.consensus.annotations | object | `{}` |  |
 | services.consensus.clusterIPs | list | `[]` |  |
