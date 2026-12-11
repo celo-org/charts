@@ -32,6 +32,20 @@ image:
 updateStrategy:
   type: RollingUpdate
 
+# Ready once this conductor knows the raft leader, that is, once the leader reaches it.
+# A rolling update then waits for each restarted conductor to rejoin raft before it
+# restarts the next one, so the cluster keeps its quorum.
+# With podManagementPolicy OrderedReady, a pod that sees no leader also holds back the
+# creation of the pods after it. Enable it there only if conductors outside this
+# StatefulSet can form a quorum with its first pod.
+readinessProbe:
+  enabled: false
+  initialDelaySeconds: 3
+  periodSeconds: 2
+  timeoutSeconds: 2
+  successThreshold: 1
+  failureThreshold: 3
+
 statefulset:
   annotations: {}
   podAnnotations: {}
