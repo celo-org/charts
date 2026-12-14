@@ -9,9 +9,3 @@ data:
     {{- include (print $.Template.BasePath "/scripts/_download-rollup.tpl") . | nindent 4 }}
   split-config-parameters.sh: |-
     {{- include (print $.Template.BasePath "/scripts/_split-config-parameters.tpl") . | nindent 4 }}
-{{- if or .Values.initFromGCS.enabled }}
-  gcs-env.sh: |-
-    {{- include (print $.Template.BasePath "/scripts/_gcs-env.tpl") . | nindent 4 }}
-  pull-rollup-config-from-gcs.sh: |-
-    {{- include (print $.Template.BasePath "/scripts/_pull-rollup-config-from-gcs.tpl") . | nindent 4 }}
-{{- end }}

@@ -1,6 +1,6 @@
 # op-node
 
-![Version: 0.4.23](https://img.shields.io/badge/Version-0.4.23-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.0.0](https://img.shields.io/badge/AppVersion-v1.0.0-informational?style=flat-square)
+![Version: 0.4.24](https://img.shields.io/badge/Version-0.4.24-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.0.0](https://img.shields.io/badge/AppVersion-v1.0.0-informational?style=flat-square)
 
 Celo implementation for op-node consensus engine (Optimism Rollup)
 Initially based on [dysnix/charts/op-node](https://github.com/dysnix/charts/tree/main/dysnix/op-node).
@@ -80,13 +80,6 @@ Initially based on [dysnix/charts/op-node](https://github.com/dysnix/charts/tree
 | config.verifier.l1Confs | int | `0` |  |
 | extraArgs | list | `[]` |  |
 | fullnameOverride | string | `""` |  |
-| gcsConfig.image.pullPolicy | string | `"IfNotPresent"` |  |
-| gcsConfig.image.repository | string | `"gcr.io/google.com/cloudsdktool/google-cloud-cli"` |  |
-| gcsConfig.image.tag | string | `"latest"` |  |
-| gcsConfig.local.datadir | string | `"{{ .Values.config.datadir }}"` |  |
-| gcsConfig.local.initializedFile | string | `"{{ .Values.config.datadir }}/.initialized"` |  |
-| gcsConfig.remote.baseUrl | string | `"my-snapshot-bucket/{{ .Release.Name }}"` |  |
-| gcsConfig.remote.endpointUrl | string | `""` |  |
 | image.pullPolicy | string | `"Always"` |  |
 | image.repository | string | `"us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node"` |  |
 | image.tag | string | `"v1.7.4"` |  |
@@ -102,8 +95,6 @@ Initially based on [dysnix/charts/op-node](https://github.com/dysnix/charts/tree
 | init.rollup.enabled | bool | `false` |  |
 | init.rollup.url | string | `""` |  |
 | initContainers | list | `[]` |  |
-| initFromGCS.enabled | bool | `false` |  |
-| initFromGCS.force | bool | `false` |  |
 | livenessProbe.enabled | bool | `true` |  |
 | livenessProbe.exec | string | `nil` |  |
 | livenessProbe.failureThreshold | int | `3` |  |
