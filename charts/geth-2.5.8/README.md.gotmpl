@@ -1,0 +1,16 @@
+{{ template "chart.header" . }}
+{{ template "chart.badgesSection" . }}
+{{ template "chart.description" . }}
+
+## Preserved upstream release
+
+Frozen [StakeWise geth 2.5.8](https://github.com/stakewise/helm-charts/tree/887077d2c760e7469e1f9088d77c3a6eb5a6992c/charts/geth), published as `oci://us-west1-docker.pkg.dev/devopsre/clabs-public-oci/geth` with version `2.5.8`.
+
+The Helm chart name/version, application version, templates and default values are preserved exactly. This snapshot intentionally does not include the UDP NodePort change in the newer cLabs chart. On 2026-12-21 cLabs changed maintainer metadata and bundled the original helper templates through a local dependency to replace the unavailable upstream registry. Copyright (C) 2021 StakeWise Labs; AGPL-3.0, with the full license included in the bundled helper library.
+
+The version suffix is only a source-directory name, not part of the chart name. Do not update this snapshot's templates, defaults or versions. Run `python3 scripts/verify-stakewise-snapshots.py` to verify the pinned upstream content. Build with `helm dependency update charts/geth-2.5.8` before packaging.
+
+{{ template "chart.maintainersSection" . }}
+{{ template "chart.sourcesSection" . }}
+{{ template "chart.requirementsSection" . }}
+{{ template "chart.valuesSection" . }}

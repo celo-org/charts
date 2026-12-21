@@ -29,6 +29,8 @@ jobs:
               - 'charts-private/**/templates/**'
               - 'charts-private/**/values.yaml'
               - 'charts-private/**/Chart.yaml'
+              - 'scripts/verify-stakewise-snapshots.py'
+              - 'scripts/stakewise-snapshots.json'
 
   helm-test:
     needs: helm-change
@@ -72,6 +74,10 @@ jobs:
       - name: "Run chart-testing (lint)"
         if: steps.list-changed.outputs.changed == 'true'
         run: ct lint --target-branch ${{ github.event.repository.default_branch }} --chart-dirs charts,charts-private
+
+      - name: "Verify preserved StakeWise chart sources"
+        if: steps.list-changed.outputs.changed == 'true'
+        run: python3 scripts/verify-stakewise-snapshots.py
 
       - name: "Create kind cluster"
         if: steps.list-changed.outputs.changed == 'true'
@@ -203,6 +209,7 @@ jobs:
           --excluded-charts blockscout,akeyless-gadmin-producer,ultragreen-dashboard,kong-celo-fullnode
           --excluded-charts eigenda-proxy,nethermind,prysm,op-conductor,espresso-node,sync-test
           --excluded-charts celox,stakewise-common,lighthouse,reth,geth
+          --excluded-charts geth-2.5.8,lighthouse-7.0.1,reth-1.2.0,reth-1.2.1
           --chart-repos bitnami=https://charts.bitnami.com/bitnami
   # Check only: CI has no write token, so a stale README fails the job instead of being committed.
   helm-docs:

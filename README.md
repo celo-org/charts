@@ -29,12 +29,14 @@ The charts are published to the OCI registry at `oci://us-west1-docker.pkg.dev/d
 - [etherscan-exporter](./charts/etherscan-exporter/README.md) - A Helm chart for etherscan-exporter
 - [forta-firewall-proxy](./charts/forta-firewall-proxy/README.md) - A Helm chart for Kubernetes
 - [geth](./charts/geth/README.md) - Official Golang implementation of the Ethereum v1 protocol.
+- [geth-2.5.8](./charts/geth-2.5.8/README.md) - Official Golang implementation of the Ethereum v1 protocol.
 - [image-annotator-webhook](./charts/image-annotator-webhook/README.md) - Deploys a kubernetes webhook to mutate podSpecs to include container images as annotations
 - [k8s-digester](./charts/k8s-digester/README.md) - K8S Digester translates images tags to shas
 - [kona-execution-verifier](./charts/kona-execution-verifier/README.md) - A Helm chart for the kona execution-verifier
 - [kong-celo-fullnode](./charts/kong-celo-fullnode/README.md) - Chart wrapper over celo-fullnode chart to adapt to Forno. It requires a Kong controller, kong ingressClass and kong crds installed in the cluster, and creates the Kong consumers, plugins and rate limits.
 - [konga](./charts/konga/README.md) - Chart which is used to run konga for Kong ingress
 - [lighthouse](./charts/lighthouse/README.md) - Rust Ethereum 2.0 Client.
+- [lighthouse-7.0.1](./charts/lighthouse-7.0.1/README.md) - Rust Ethereum 2.0 Client.
 - [llama-web3-proxy](./charts/llama-web3-proxy/README.md) - Deploys llama-web3-proxy for aggregating blockchain RPC providers.
 - [load-test](./charts/load-test/README.md) - Chart which is used to run load test for a Celo Network
 - [mcp-server](./charts/mcp-server/README.md) - A Helm chart for MCP Server flux159/mcp-server-kubernetes
@@ -67,6 +69,8 @@ The charts are published to the OCI registry at `oci://us-west1-docker.pkg.dev/d
 - [prom-aggregation-gateway](./charts/prom-aggregation-gateway/README.md) - cLabs prometheus aggregation gateway
 - [prysm](./charts/prysm/README.md) - Go implementation of Ethereum proof of stake.
 - [reth](./charts/reth/README.md) - Reth (short for Rust Ethereum, pronunciation) is an Ethereum full node implementation that is focused on being user-friendly, highly modular, as well as being fast and efficient.
+- [reth-1.2.0](./charts/reth-1.2.0/README.md) - Reth (short for Rust Ethereum, pronunciation) is an Ethereum full node implementation that is focused on being user-friendly, highly modular, as well as being fast and efficient.
+- [reth-1.2.1](./charts/reth-1.2.1/README.md) - Reth (short for Rust Ethereum, pronunciation) is an Ethereum full node implementation that is focused on being user-friendly, highly modular, as well as being fast and efficient.
 - [rogue-sequencer-watcher](./charts/rogue-sequencer-watcher/README.md) - Detects OP-Stack sequencer equivocation (misconfigured 2nd sequencer or stolen-key / external rogue sequencer)
 - [rosetta](./charts/rosetta/README.md) - Rosetta Client for Celo Networks
 - [safe-client-gateway](./charts/safe-client-gateway/README.md) - Helm chart for deploying Celo Safe Client Gateway
