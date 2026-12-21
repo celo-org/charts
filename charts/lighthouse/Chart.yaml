@@ -1,0 +1,26 @@
+apiVersion: v2
+name: lighthouse
+version: 7.0.2
+kubeVersion: "^1.20.0-0"
+description: Rust Ethereum 2.0 Client.
+type: application
+icon: https://storage.googleapis.com/stakewise-charts/stakewise.png
+keywords:
+  - ethereum
+  - blockchain
+  - lighthouse
+  - p2p
+home: https://www.ethereum.org/
+sources:
+  - https://github.com/sigp/lighthouse
+maintainers:
+  - name: cLabs
+    email: devops@clabs.co
+    url: https://clabs.co
+appVersion: v7.0.1
+
+dependencies:
+  - name: stakewise-common
+    alias: common
+    repository: file://../stakewise-common
+    version: 1.0.0

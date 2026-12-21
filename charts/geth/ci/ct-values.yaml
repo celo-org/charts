@@ -1,0 +1,3 @@
+# Synthetic JWT for linting and template validation only.
+global:
+  JWTSecret: "0000000000000000000000000000000000000000000000000000000000000000"
