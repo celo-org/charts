@@ -1,3 +1,4 @@
+{{- include "op-node.removedValuesGuard" . -}}
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -169,12 +170,6 @@ spec:
             --network={{ . }} \
             {{- end }}
             {{- with .Values.config.rollup }}
-            {{- if .loadProtocolVersions }}
-            --rollup.load-protocol-versions={{ .loadProtocolVersions }} \
-            {{- end }}
-            {{- with .halt }}
-            --rollup.halt={{ . }} \
-            {{- end }}
             {{- with .config }}
             --rollup.config={{ . }}/rollup.json \
             {{- end }}
@@ -190,9 +185,6 @@ spec:
             {{- end }}
             {{- if .Values.config.sequencer.useFinalized }}
             --sequencer.use-finalized \
-            {{- end }}
-            {{- if .Values.config.sequencer.maxSafeLag }}
-            --sequencer.max-safe-lag={{ int .Values.config.sequencer.maxSafeLag }} \
             {{- end }}
             {{- if .Values.config.conductor.enabled }}
             --conductor.enabled \
