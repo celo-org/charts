@@ -64,8 +64,11 @@ jobs:
               [ -d charts/${chart} ] || continue
               # Resolve only this chart's dependencies, including unmanaged HTTP repositories.
               helm dependency update ./charts/${chart}
-              helm package -u charts/${chart}/
-              helm push ./${chart}-*.tgz oci://us-west1-docker.pkg.dev/devopsre/clabs-public-oci
+              # A versioned snapshot directory can differ from Chart.yaml's name.
+              # Isolate its package so the exact chart name/version is published.
+              package_dir=$(mktemp -d)
+              helm package "charts/${chart}/" --destination "${package_dir}"
+              helm push "${package_dir}"/*.tgz oci://us-west1-docker.pkg.dev/devopsre/clabs-public-oci
             done <<EOF
               $(cat changed_charts)
           EOF
@@ -79,8 +82,9 @@ jobs:
               # Skip if chart is not a directory (i.e: chart deleted)
               [ -d charts-private/${chart} ] || continue
               helm dependency update ./charts-private/${chart}
-              helm package -u charts-private/${chart}/
-              helm push ./${chart}-*.tgz oci://us-west1-docker.pkg.dev/devopsre/clabs-private-oci
+              package_dir=$(mktemp -d)
+              helm package "charts-private/${chart}/" --destination "${package_dir}"
+              helm push "${package_dir}"/*.tgz oci://us-west1-docker.pkg.dev/devopsre/clabs-private-oci
             done <<EOF
               $(cat changed_charts)
           EOF

@@ -1,0 +1,48 @@
+{
+  "charts": [
+    {
+      "directory": "geth-2.5.8",
+      "name": "geth",
+      "version": "2.5.8",
+      "appVersion": "v1.15.10",
+      "upstreamCommit": "887077d2c760e7469e1f9088d77c3a6eb5a6992c",
+      "upstreamPath": "charts/geth",
+      "templatesTree": "8aede02cccb576d7e92974f4519fddffb409ac56",
+      "valuesBlob": "39a9158c691ba6f9a10c52ab6e92005010e8fabb"
+    },
+    {
+      "directory": "lighthouse-7.0.1",
+      "name": "lighthouse",
+      "version": "7.0.1",
+      "appVersion": "v7.0.1",
+      "upstreamCommit": "887077d2c760e7469e1f9088d77c3a6eb5a6992c",
+      "upstreamPath": "charts/lighthouse",
+      "templatesTree": "dc977cef89da8dafbff6f3ef2ed8a62c259d3288",
+      "valuesBlob": "ba89ac9e6c6c4765df1ded3df05f184d0ff86dfe"
+    },
+    {
+      "directory": "reth-1.2.0",
+      "name": "reth",
+      "version": "1.2.0",
+      "appVersion": "v1.3.12",
+      "upstreamCommit": "9f7ff3b8c4b5ff2544bd57231d1af181995e556d",
+      "upstreamPath": "charts/reth",
+      "templatesTree": "73fd47b7f4130cb71f1bd0308b570499eb946d34",
+      "valuesBlob": "8f8ab3a8835ff3f5a6be7f61cafd170d023a1987"
+    },
+    {
+      "directory": "reth-1.2.1",
+      "name": "reth",
+      "version": "1.2.1",
+      "appVersion": "v1.3.12",
+      "upstreamCommit": "887077d2c760e7469e1f9088d77c3a6eb5a6992c",
+      "upstreamPath": "charts/reth",
+      "templatesTree": "c2be73681cfc2f4ac4677a5b873b78dad03ad771",
+      "valuesBlob": "129189ce95e1afdfa94da2202a5b600dd521bea0"
+    }
+  ],
+  "helper": {
+    "directory": "stakewise-common",
+    "templatesTree": "8f20565be862531fe33e89a0d15952ba96dc77af"
+  }
+}

@@ -1,0 +1,16 @@
+{{ template "chart.header" . }}
+{{ template "chart.badgesSection" . }}
+{{ template "chart.description" . }}
+
+## Preserved upstream release
+
+Frozen [StakeWise reth 1.2.0](https://github.com/stakewise/helm-charts/tree/9f7ff3b8c4b5ff2544bd57231d1af181995e556d/charts/reth), published as `oci://us-west1-docker.pkg.dev/devopsre/clabs-public-oci/reth` with version `1.2.0`.
+
+The Helm chart name/version, application version, templates and default values are preserved exactly. This is the original 1.2.0 sidecar configuration, without the authentication changes introduced in 1.2.1. On 2026-12-21 cLabs changed maintainer metadata and bundled the original helper templates through a local dependency to replace the unavailable upstream registry. Copyright (C) 2021 StakeWise Labs; AGPL-3.0, with the full license included in the bundled helper library.
+
+The version suffix is only a source-directory name, not part of the chart name. Do not update this snapshot's templates, defaults or versions. Run `python3 scripts/verify-stakewise-snapshots.py` to verify the pinned upstream content. Build with `helm dependency update charts/reth-1.2.0` before packaging.
+
+{{ template "chart.maintainersSection" . }}
+{{ template "chart.sourcesSection" . }}
+{{ template "chart.requirementsSection" . }}
+{{ template "chart.valuesSection" . }}

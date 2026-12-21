@@ -1,0 +1,5 @@
+# Synthetic JWT and execution endpoint for linting and template validation only.
+global:
+  JWTSecret: "0000000000000000000000000000000000000000000000000000000000000000"
+  executionEndpoints:
+    - http://execution:8551
