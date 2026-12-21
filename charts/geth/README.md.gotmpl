@@ -10,7 +10,7 @@
 Imported from [StakeWise geth 2.5.8](https://github.com/stakewise/helm-charts/tree/887077d2c760e7469e1f9088d77c3a6eb5a6992c/charts/geth).
 Copyright (C) 2021 StakeWise Labs. Licensed under AGPL-3.0; the full license is included in the bundled `stakewise-common` dependency.
 
-Modified by cLabs on 2026-12-21: chart version and maintainer metadata updated, and the unavailable StakeWise Helm dependency replaced by the locally bundled helper library. Runtime templates and default values are preserved.
+Modified by cLabs on 2026-12-21: chart version and maintainer metadata updated, and the unavailable StakeWise Helm dependency replaced by the locally bundled helper library. Fixed the P2P NodePort service's UDP target to use the selected per-replica port, matching Geth's listener and the TCP target. Other runtime templates and default values are preserved.
 
 Published as `oci://us-west1-docker.pkg.dev/devopsre/clabs-public-oci/geth`.
 Build dependencies with `helm dependency update charts/geth` from the repository root before linting, rendering or packaging.

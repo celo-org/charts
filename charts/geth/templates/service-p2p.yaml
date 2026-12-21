@@ -31,7 +31,7 @@ spec:
     - name: p2p-udp
       port: {{ include "geth.p2pPort" $ }}
       protocol: UDP
-      targetPort: p2p-udp
+      targetPort: {{ $port }}
       nodePort: {{ $port }}
   {{- end }}
   selector:
