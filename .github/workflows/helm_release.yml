@@ -43,32 +43,6 @@ jobs:
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v2'
 
-      - name: Add Helm repositories
-        run: |
-          # Install yq tool to parse Chart.yaml to identify Helm dependencies repositories
-          wget https://github.com/mikefarah/yq/releases/download/v4.21.1/yq_linux_386 -O /usr/bin/yq && chmod +x /usr/bin/yq
-          # Retrieve all helm dependencies repositories and run `helm repo add` for each of them.
-          # Command explanation follows:
-          #
-          # yq '.dependencies.[].repository' helm/*/Chart.yaml --> Prints repository field for all Chart dependencies.
-          # sed 's:/*$::' --> Trims the trailing forward slash '/' at the end of the repository URL, if any
-          # sort | uniq ----> Removes duplicated entries, for those cases where more than 1 dependency comes
-          #                   from the same Helm repository
-          yq '.dependencies.[].repository' charts/*/Chart.yaml | awk '/^http/' | sed 's:/*$::' | sort | uniq | while read helm_repo; do
-            # Helm repo name is generated from a random string, as it is not persisted between executions.
-            helm repo add $(openssl rand -hex 12) ${helm_repo}
-          done
-          # Do the same for 'charts-private' folder
-          yq '.dependencies.[].repository' charts-private/*/Chart.yaml | awk '/^http/' | sed 's:/*$::' | sort | uniq | while read helm_repo_private; do
-            # Check if dependency is already added
-            if helm repo list | grep ${helm_repo_private} >/dev/null; then
-              echo 'Skip dependency ${helm_repo_private}'
-            else
-              # Helm repo name is generated from a random string, as it is not persisted between executions.
-              helm repo add $(openssl rand -hex 12) ${helm_repo_private}
-            fi
-          done
-
       - name: "Get Helm Charts changed"
         uses: jitterbit/get-changed-files@v1
         id: updated_files
@@ -88,7 +62,8 @@ jobs:
             while read chart; do
               # Skip if chart is not a directory (i.e: chart deleted)
               [ -d charts/${chart} ] || continue
-              helm dependency update --skip-refresh ./charts/${chart}
+              # Resolve only this chart's dependencies, including unmanaged HTTP repositories.
+              helm dependency update ./charts/${chart}
               helm package -u charts/${chart}/
               helm push ./${chart}-*.tgz oci://us-west1-docker.pkg.dev/devopsre/clabs-public-oci
             done <<EOF
@@ -103,7 +78,7 @@ jobs:
             while read chart; do
               # Skip if chart is not a directory (i.e: chart deleted)
               [ -d charts-private/${chart} ] || continue
-              helm dependency update --skip-refresh ./charts-private/${chart}
+              helm dependency update ./charts-private/${chart}
               helm package -u charts-private/${chart}/
               helm push ./${chart}-*.tgz oci://us-west1-docker.pkg.dev/devopsre/clabs-private-oci
             done <<EOF

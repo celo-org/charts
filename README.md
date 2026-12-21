@@ -28,11 +28,13 @@ The charts are published to the OCI registry at `oci://us-west1-docker.pkg.dev/d
 - [eth-funder](./charts/eth-funder/README.md) - A Helm chart for Kubernetes
 - [etherscan-exporter](./charts/etherscan-exporter/README.md) - A Helm chart for etherscan-exporter
 - [forta-firewall-proxy](./charts/forta-firewall-proxy/README.md) - A Helm chart for Kubernetes
+- [geth](./charts/geth/README.md) - Official Golang implementation of the Ethereum v1 protocol.
 - [image-annotator-webhook](./charts/image-annotator-webhook/README.md) - Deploys a kubernetes webhook to mutate podSpecs to include container images as annotations
 - [k8s-digester](./charts/k8s-digester/README.md) - K8S Digester translates images tags to shas
 - [kona-execution-verifier](./charts/kona-execution-verifier/README.md) - A Helm chart for the kona execution-verifier
 - [kong-celo-fullnode](./charts/kong-celo-fullnode/README.md) - Chart wrapper over celo-fullnode chart to adapt to Forno. It requires a Kong controller, kong ingressClass and kong crds installed in the cluster, and creates the Kong consumers, plugins and rate limits.
 - [konga](./charts/konga/README.md) - Chart which is used to run konga for Kong ingress
+- [lighthouse](./charts/lighthouse/README.md) - Rust Ethereum 2.0 Client.
 - [llama-web3-proxy](./charts/llama-web3-proxy/README.md) - Deploys llama-web3-proxy for aggregating blockchain RPC providers.
 - [load-test](./charts/load-test/README.md) - Chart which is used to run load test for a Celo Network
 - [mcp-server](./charts/mcp-server/README.md) - A Helm chart for MCP Server flux159/mcp-server-kubernetes
@@ -64,12 +66,14 @@ The charts are published to the OCI registry at `oci://us-west1-docker.pkg.dev/d
 - [pr-url-checker-app](./charts/pr-url-checker-app/README.md) - A Helm chart to run pr-url-checker-app at cLabs
 - [prom-aggregation-gateway](./charts/prom-aggregation-gateway/README.md) - cLabs prometheus aggregation gateway
 - [prysm](./charts/prysm/README.md) - Go implementation of Ethereum proof of stake.
+- [reth](./charts/reth/README.md) - Reth (short for Rust Ethereum, pronunciation) is an Ethereum full node implementation that is focused on being user-friendly, highly modular, as well as being fast and efficient.
 - [rogue-sequencer-watcher](./charts/rogue-sequencer-watcher/README.md) - Detects OP-Stack sequencer equivocation (misconfigured 2nd sequencer or stolen-key / external rogue sequencer)
 - [rosetta](./charts/rosetta/README.md) - Rosetta Client for Celo Networks
 - [safe-client-gateway](./charts/safe-client-gateway/README.md) - Helm chart for deploying Celo Safe Client Gateway
 - [safe-config-service](./charts/safe-config-service/README.md) - Helm chart for deploying Celo Safe Config Service
 - [safe-transaction-service](./charts/safe-transaction-service/README.md) - Helm chart for deploying Celo Safe Transaction Service
 - [socket-exporter](./charts/socket-exporter/README.md) - A Helm chart for socket-exporter
+- [stakewise-common](./charts/stakewise-common/README.md) - A Library Helm Chart for grouping common logic between stakewise charts. This chart is not deployable by itself.
 - [succinct-cost-estimator](./charts/succinct-cost-estimator/README.md) - A Helm chart for the succinct cost estimator
 - [succinct-game-monitor](./charts/succinct-game-monitor/README.md) - A Helm chart for the succinct game monitor
 - [succinct-game-monitor-embedded](./charts/succinct-game-monitor-embedded/README.md) - Single in-process OP Succinct game monitor. Discovers fault-dispute games on-chain and runs cost-estimation (witness generation + SP1 prove) in one process, bounded by a shared cgroup memory budget. Replaces the subprocess-based succinct-game-monitor.

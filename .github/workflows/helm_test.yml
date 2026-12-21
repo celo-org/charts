@@ -193,6 +193,8 @@ jobs:
 
       - name: "Run chart-testing (install)"
         if: steps.list-changed.outputs.changed == 'true'
+        # Like nethermind/prysm, lighthouse/reth/geth need external peers and
+        # chain synchronization. Lint and API-validated templating still run.
         run: >
           ct install
           --target-branch ${{ github.event.repository.default_branch }}
@@ -200,8 +202,8 @@ jobs:
           --excluded-charts akeyless-gcp-producer,celo-fullnode-backups,common,daily-chain-backup
           --excluded-charts blockscout,akeyless-gadmin-producer,ultragreen-dashboard,kong-celo-fullnode
           --excluded-charts eigenda-proxy,nethermind,prysm,op-conductor,espresso-node,sync-test
-          --excluded-charts celox
-          --chart-repos bitnami=https://charts.bitnami.com/bitnami,stakewise=https://charts.stakewise.io/
+          --excluded-charts celox,stakewise-common,lighthouse,reth,geth
+          --chart-repos bitnami=https://charts.bitnami.com/bitnami
   # Check only: CI has no write token, so a stale README fails the job instead of being committed.
   helm-docs:
     runs-on: 'ubuntu-latest'
